@@ -1,0 +1,15 @@
+accessWidener v2 official
+
+# Vanilla's own action bodies, so the async hook applies the answer with vanilla's code instead of a copy.
+accessible method net/minecraft/server/commands/OpCommand opPlayers (Lnet/minecraft/commands/CommandSourceStack;Ljava/util/Collection;)I
+accessible method net/minecraft/server/commands/DeOpCommands deopPlayers (Lnet/minecraft/commands/CommandSourceStack;Ljava/util/Collection;)I
+accessible method net/minecraft/server/commands/BanPlayerCommands banPlayers (Lnet/minecraft/commands/CommandSourceStack;Ljava/util/Collection;Lnet/minecraft/network/chat/Component;)I
+accessible method net/minecraft/server/commands/PardonCommand pardonPlayers (Lnet/minecraft/commands/CommandSourceStack;Ljava/util/Collection;)I
+accessible method net/minecraft/server/commands/WhitelistCommand addPlayers (Lnet/minecraft/commands/CommandSourceStack;Ljava/util/Collection;)I
+accessible method net/minecraft/server/commands/WhitelistCommand removePlayers (Lnet/minecraft/commands/CommandSourceStack;Ljava/util/Collection;)I
+
+# The name cache's own map, so a cached name can be recognised without calling get(String), which asks
+# Mojang on the calling thread for a name it does not hold (CachedUserNameToIdResolver.java:118).
+accessible field net/minecraft/server/players/CachedUserNameToIdResolver profilesByName Ljava/util/Map;
+accessible class net/minecraft/server/players/CachedUserNameToIdResolver$GameProfileInfo
+accessible method net/minecraft/server/players/CachedUserNameToIdResolver getNextOperation ()J
