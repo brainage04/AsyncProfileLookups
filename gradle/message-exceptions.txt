@@ -1,0 +1,5 @@
+YELLOW | ^\[AsyncProfileLookups\] Looking up \w+\.\.\.$ | BrainageLib 3.2.0 uses yellow for neutral progress messages.
+LABEL_REPEATED | ^\[AsyncProfileLookups\] Mojang has no player named '\w+'\.$ | The lookup answers separately from the progress notice, even when a GameTest completes it inline.
+LABEL_REPEATED | ^\[AsyncProfileLookups\] Could not look up '\w+' right now\. Try again later\.$ | A failed lookup can arrive after other chat messages.
+LABEL_REPEATED | ^\[AsyncProfileLookups\] Found '\w+', but the lookup took too long to act on\. Run the command again\.$ | The timeout needs its own label after the wait.
+LABEL_REPEATED | ^\[AsyncProfileLookups\] Too many name lookups on this server right now\.$ | The lookup callback reports the server limit separately from the progress notice.
