@@ -2,6 +2,7 @@ package io.github.brainage04.asyncprofilelookups.command;
 
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.GameProfileArgument;
@@ -25,7 +26,7 @@ public final class BanPardonCommands {
 
     private static LiteralArgumentBuilder<CommandSourceStack> ban() {
         return Commands.literal("ban")
-                .requires(Commands.hasPermission(Commands.LEVEL_ADMINS))
+                .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_ADMINS))
                 .then(
                         Commands.argument("targets", GameProfileArgument.gameProfile())
                                 .executes(
@@ -59,7 +60,7 @@ public final class BanPardonCommands {
 
     private static LiteralArgumentBuilder<CommandSourceStack> pardon() {
         return Commands.literal("pardon")
-                .requires(Commands.hasPermission(Commands.LEVEL_ADMINS))
+                .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_ADMINS))
                 .then(
                         Commands.argument("targets", GameProfileArgument.gameProfile())
                                 .executes(

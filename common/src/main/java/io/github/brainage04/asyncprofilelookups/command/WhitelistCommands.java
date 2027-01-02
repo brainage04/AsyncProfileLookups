@@ -2,6 +2,7 @@ package io.github.brainage04.asyncprofilelookups.command;
 
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.GameProfileArgument;
@@ -24,7 +25,7 @@ public final class WhitelistCommands {
 
     private static LiteralArgumentBuilder<CommandSourceStack> whitelist() {
         return Commands.literal("whitelist")
-                .requires(Commands.hasPermission(Commands.LEVEL_ADMINS))
+                .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_ADMINS))
                 .then(
                         Commands.literal("add")
                                 .then(

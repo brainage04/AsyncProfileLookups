@@ -1,0 +1,7 @@
+{
+  "environment": "minecraft:default",
+  "structure": "minecraftmodconventions:empty",
+  "max_ticks": 20,
+  "type": "minecraft:function",
+  "function": "asyncprofilelookups:a_name_that_cannot_be_an_account_is_answered_as_vanilla_does"
+}

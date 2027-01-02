@@ -7,6 +7,7 @@ import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import io.github.brainage04.asyncprofilelookups.command.AsyncProfileHook;
 import io.github.brainage04.asyncprofilelookups.command.core.ModCommands;
 import io.github.brainage04.brainagelib.gametest.CapturedCommandOutput;
+import io.github.brainage04.brainagelib.gametest.CommandAnswers;
 import io.github.brainage04.brainagelib.lookup.CommandRateLimit;
 import io.github.brainage04.brainagelib.lookup.NameLookup;
 import java.io.IOException;
@@ -1452,7 +1453,7 @@ public final class AsyncProfileLookupsGameTests {
             final GameTestHelper helper, final CapturedCommandOutput output, final String command) {
         final MinecraftServer server = helper.getLevel().getServer();
         try {
-            return server.getCommands().getDispatcher().execute(command, output.source(server));
+            return CommandAnswers.execute(output.source(server), command);
         } catch (CommandSyntaxException exception) {
             throw new IllegalStateException("Could not execute /" + command, exception);
         }
@@ -1463,7 +1464,7 @@ public final class AsyncProfileLookupsGameTests {
             final GameTestHelper helper, final CapturedCommandOutput output, final String command) {
         final MinecraftServer server = helper.getLevel().getServer();
         try {
-            server.getCommands().getDispatcher().execute(command, output.source(server));
+            CommandAnswers.execute(output.source(server), command);
         } catch (CommandSyntaxException exception) {
             return exception;
         }
