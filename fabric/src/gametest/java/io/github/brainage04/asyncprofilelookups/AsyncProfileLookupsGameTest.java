@@ -144,4 +144,9 @@ public class AsyncProfileLookupsGameTest {
     public void theServersOwnCacheAnswersOnlyValidNames(final GameTestHelper context) {
         AsyncProfileLookupsGameTests.theServersOwnCacheAnswersOnlyValidNames(context);
     }
+
+    @GameTest
+    public void theServersOwnCacheDropsAnExpiredNameLikeVanilla(final GameTestHelper context) {
+        AsyncProfileLookupsGameTests.theServersOwnCacheDropsAnExpiredNameLikeVanilla(context);
+    }
 }

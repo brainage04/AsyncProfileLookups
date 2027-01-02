@@ -130,6 +130,10 @@ public final class AsyncProfileLookupsNeoForgeGameTest {
                 event,
                 "the_servers_own_cache_answers_only_valid_names",
                 AsyncProfileLookupsGameTests::theServersOwnCacheAnswersOnlyValidNames);
+        register(
+                event,
+                "the_servers_own_cache_drops_an_expired_name_like_vanilla",
+                AsyncProfileLookupsGameTests::theServersOwnCacheDropsAnExpiredNameLikeVanilla);
     }
 
     private static void register(

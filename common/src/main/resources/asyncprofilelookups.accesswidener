@@ -8,8 +8,10 @@ accessible method net/minecraft/server/commands/PardonCommand pardonPlayers (Lne
 accessible method net/minecraft/server/commands/WhitelistCommand addPlayers (Lnet/minecraft/commands/CommandSourceStack;Ljava/util/Collection;)I
 accessible method net/minecraft/server/commands/WhitelistCommand removePlayers (Lnet/minecraft/commands/CommandSourceStack;Ljava/util/Collection;)I
 
-# The name cache's own map, so a cached name can be recognised without calling get(String), which asks
-# Mojang on the calling thread for a name it does not hold (CachedUserNameToIdResolver.java:118).
+# The name cache's own maps, so a cached name can be recognised and an expired one dropped without
+# calling get(String), which asks Mojang on the calling thread for a name it does not hold
+# (CachedUserNameToIdResolver.java:106-120).
 accessible field net/minecraft/server/players/CachedUserNameToIdResolver profilesByName Ljava/util/Map;
+accessible field net/minecraft/server/players/CachedUserNameToIdResolver profilesByUUID Ljava/util/Map;
 accessible class net/minecraft/server/players/CachedUserNameToIdResolver$GameProfileInfo
 accessible method net/minecraft/server/players/CachedUserNameToIdResolver getNextOperation ()J

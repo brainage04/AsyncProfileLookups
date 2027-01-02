@@ -1292,42 +1292,90 @@ public final class AsyncProfileLookupsGameTests {
     public static void theServersOwnCacheAnswersOnlyValidNames(final GameTestHelper helper) {
         final NameAndId valid = new NameAndId(UUID.randomUUID(), "AplValid");
         final NameAndId expired = new NameAndId(UUID.randomUUID(), "AplExpired");
-        final CachedUserNameToIdResolver cache = cacheOf(valid, expired);
-        final long before = cache.profilesByName.get("aplvalid").lastAccess();
-        helper.assertTrue(
-                AsyncProfileHook.cached(cache, "APLVALID").equals(Optional.of(valid)),
-                "A valid name must be answered from the cache, whatever its case");
-        helper.assertTrue(
-                cache.profilesByName.get("aplvalid").lastAccess() > before,
-                "Reading a name must count as using it");
-        helper.assertTrue(
-                AsyncProfileHook.cached(cache, "AplExpired").isEmpty(),
-                "An expired name must not be answered from the cache");
-        helper.assertTrue(
-                AsyncProfileHook.cached(cache, "AplMissing").isEmpty(),
-                "A missing name must not be answered from the cache");
-        helper.succeed();
+        final CacheFile fixture = cacheOf(valid, expired);
+        final CachedUserNameToIdResolver cache = fixture.cache();
+        try {
+            final long before = cache.profilesByName.get("aplvalid").lastAccess();
+            helper.assertTrue(
+                    AsyncProfileHook.cached(cache, "APLVALID").equals(Optional.of(valid)),
+                    "A valid name must be answered from the cache, whatever its case");
+            helper.assertTrue(
+                    cache.profilesByName.get("aplvalid").lastAccess() > before,
+                    "Reading a name must count as using it");
+            final NameAndId renamed = new NameAndId(expired.id(), "AplRenamed");
+            cache.add(renamed);
+            helper.assertTrue(
+                    AsyncProfileHook.cached(cache, "AplExpired").isEmpty(),
+                    "An expired name must not be answered from the cache");
+            helper.assertTrue(
+                    cache.get(renamed.id()).equals(Optional.of(renamed)),
+                    "Dropping an old name must preserve the current name under its UUID");
+            helper.assertTrue(
+                    AsyncProfileHook.cached(cache, "AplMissing").isEmpty(),
+                    "A missing name must not be answered from the cache");
+            helper.succeed();
+        } finally {
+            fixture.delete();
+        }
+    }
+
+    /**
+     * Vanilla's {@code get(String)} drops an expired entry from both of its maps and saves the
+     * updated cache ({@code CachedUserNameToIdResolver.java:106-131}), so the stale UUID cannot
+     * answer a lookup by id and the expired name does not stay in usercache.json. The cache peek
+     * must do the same without asking Mojang.
+     */
+    public static void theServersOwnCacheDropsAnExpiredNameLikeVanilla(
+            final GameTestHelper helper) {
+        final NameAndId valid = new NameAndId(UUID.randomUUID(), "AplStillValid");
+        final NameAndId expired = new NameAndId(UUID.randomUUID(), "AplWasExpired");
+        final CacheFile fixture = cacheOf(valid, expired);
+        final CachedUserNameToIdResolver cache = fixture.cache();
+        try {
+            helper.assertTrue(
+                    cache.get(expired.id()).isPresent(),
+                    "The fixture must load the expired entry, as vanilla's cache load does");
+            helper.assertTrue(
+                    AsyncProfileHook.cached(cache, "AplWasExpired").isEmpty(),
+                    "An expired name must not be answered from the cache");
+            helper.assertTrue(
+                    cache.get(expired.id()).isEmpty(),
+                    "An expired entry must be dropped like vanilla's get(String)");
+            helper.assertTrue(
+                    !Files.readString(fixture.file()).contains("AplWasExpired"),
+                    "The saved cache must not keep the expired name");
+            helper.assertTrue(
+                    AsyncProfileHook.cached(cache, "AplStillValid").equals(Optional.of(valid)),
+                    "A valid name must still be answered after an expired one is dropped");
+            helper.succeed();
+        } catch (IOException exception) {
+            throw new UncheckedIOException(exception);
+        } finally {
+            fixture.delete();
+        }
     }
 
     /** A vanilla cache that can't ask Mojang, loaded from a file of its own. */
-    private static CachedUserNameToIdResolver cacheOf(
-            final NameAndId valid, final NameAndId expired) {
+    private static CacheFile cacheOf(final NameAndId valid, final NameAndId expired) {
         try {
             final Path file = Files.createTempFile("usercache", ".json");
-            try {
-                Files.writeString(
-                        file,
-                        "["
-                                + entry(valid, "2999-01-01")
-                                + ","
-                                + entry(expired, "2001-01-01")
-                                + "]");
-                return new CachedUserNameToIdResolver(new RefusingRepository(), file.toFile());
-            } finally {
-                Files.delete(file);
-            }
+            Files.writeString(
+                    file,
+                    "[" + entry(valid, "2999-01-01") + "," + entry(expired, "2001-01-01") + "]");
+            return new CacheFile(
+                    new CachedUserNameToIdResolver(new RefusingRepository(), file.toFile()), file);
         } catch (IOException exception) {
             throw new UncheckedIOException(exception);
+        }
+    }
+
+    private record CacheFile(CachedUserNameToIdResolver cache, Path file) {
+        private void delete() {
+            try {
+                Files.deleteIfExists(this.file);
+            } catch (IOException exception) {
+                throw new UncheckedIOException(exception);
+            }
         }
     }
 
