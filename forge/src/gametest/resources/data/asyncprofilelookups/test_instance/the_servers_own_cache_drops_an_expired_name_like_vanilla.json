@@ -1,0 +1,7 @@
+{
+  "environment": "minecraft:default",
+  "structure": "minecraftmodconventions:empty",
+  "max_ticks": 20,
+  "type": "minecraft:function",
+  "function": "asyncprofilelookups:the_servers_own_cache_drops_an_expired_name_like_vanilla"
+}
