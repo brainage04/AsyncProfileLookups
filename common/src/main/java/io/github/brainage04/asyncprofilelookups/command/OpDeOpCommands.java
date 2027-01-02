@@ -2,6 +2,7 @@ package io.github.brainage04.asyncprofilelookups.command;
 
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.GameProfileArgument;
@@ -23,7 +24,7 @@ public final class OpDeOpCommands {
 
     private static LiteralArgumentBuilder<CommandSourceStack> op() {
         return Commands.literal("op")
-                .requires(Commands.hasPermission(Commands.LEVEL_ADMINS))
+                .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_ADMINS))
                 .then(
                         Commands.argument("targets", GameProfileArgument.gameProfile())
                                 .executes(
@@ -34,7 +35,7 @@ public final class OpDeOpCommands {
 
     private static LiteralArgumentBuilder<CommandSourceStack> deop() {
         return Commands.literal("deop")
-                .requires(Commands.hasPermission(Commands.LEVEL_ADMINS))
+                .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_ADMINS))
                 .then(
                         Commands.argument("targets", GameProfileArgument.gameProfile())
                                 .executes(
