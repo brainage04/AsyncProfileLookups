@@ -6,6 +6,9 @@
 	"icon": "assets/asyncprofilelookups/icon.png",
 	"environment": "*",
 	"entrypoints": {
+		"fabric-client-gametest": [
+			"io.github.brainage04.asyncprofilelookups.AsyncProfileLookupsClientGameTest"
+		],
 		"fabric-gametest": [
 			"io.github.brainage04.asyncprofilelookups.AsyncProfileLookupsGameTest"
 		]

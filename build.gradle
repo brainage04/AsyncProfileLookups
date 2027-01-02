@@ -3,6 +3,6 @@ plugins {
 }
 
 multiLoaderModConventions {
-	// A server-side mod has no screens to test.
-	fabricClientGameTests = false
+	// The showcase film records a dedicated server from a client GameTest.
+	fabricClientGameTests = true
 }

@@ -16,3 +16,7 @@ dependencies {
 	gametestImplementation "io.github.brainage04:brainagelib-gametest:${project.brainagelib_version}"
 	productionRuntimeMods "io.github.brainage04:brainagelib-gametest:${project.brainagelib_version}"
 }
+
+clientGameTestRecorder {
+	realPace = true
+}
