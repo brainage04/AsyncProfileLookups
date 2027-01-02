@@ -7,7 +7,6 @@ import io.github.brainage04.brainagelib.command.CachedPlayerArgument;
 import io.github.brainage04.brainagelib.lookup.CommandRateLimit;
 import io.github.brainage04.brainagelib.lookup.NameLookup;
 import java.util.Collection;
-import java.util.Date;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -185,13 +184,20 @@ public final class AsyncProfileHook {
         if (!(cache instanceof CachedUserNameToIdResolver vanilla)) {
             return Optional.empty();
         }
-        final CachedUserNameToIdResolver.GameProfileInfo info =
-                vanilla.profilesByName.get(name.toLowerCase(Locale.ROOT));
+        final String key = name.toLowerCase(Locale.ROOT);
+        final CachedUserNameToIdResolver.GameProfileInfo info = vanilla.profilesByName.get(key);
         if (info == null) {
             return Optional.empty();
         }
-        // An expired entry is dropped and looked up again (CachedUserNameToIdResolver.java:106).
-        if (new Date().getTime() >= info.expirationDate().getTime()) {
+        // An expired entry is dropped and looked up again
+        // (CachedUserNameToIdResolver.java:106-110).
+        if (System.currentTimeMillis() >= info.expirationDate().getTime()) {
+            // A rename may already have installed a fresher record under the same UUID.
+            // Only the UUID index backs usercache.json.
+            vanilla.profilesByName.remove(key, info);
+            if (vanilla.profilesByUUID.remove(info.nameAndId().id(), info)) {
+                vanilla.save();
+            }
             return Optional.empty();
         }
         // Vanilla's get bumps the entry's access (:115) so usercache.json keeps the names in use
